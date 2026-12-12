@@ -1,0 +1,25 @@
+{
+  "name": "shitp-studio",
+  "version": "1.0.0",
+  "description": "SHITP 1.0 reference implementation: global-encryption transport for .web domains",
+  "bin": {
+    "shitp": "bin/shitp.js"
+  },
+  "main": "src/cli.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "postinstall": "node -e \"process.stdout.write('SHITP STUDIO 1.0 installed. run: shitp help\\n')\"",
+    "e2e": "node test/e2e.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "SEE LICENSE IN LICENSE"
+}

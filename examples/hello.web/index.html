@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hello.web</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="tag">SHITP/1.0</span>
+    <span class="tag dim">RECORD: CHACHA20-POLY1305</span>
+    <span class="tag dim">EDGE: SELF-HOSTED</span>
+  </header>
+  <main>
+    <h1>hello<em>.web</em></h1>
+    <p class="lead">
+      This document was delivered over <b>shitp://</b> — a transport where the hostname
+      itself is sealed inside the handshake. Your ISP watched a TCP connection open and close.
+      That is all it saw.
+    </p>
+    <pre><code>shitp register hello.web
+shitp serve hello.web --root ./examples/hello.web
+shitp open shitp://hello.web</code></pre>
+    <ul>
+      <li><a href="notes.html">notes.html</a> — a second page, to prove relative links survive the proxy</li>
+      <li><a href="/">/</a> — an absolute path, resolved against the same domain</li>
+    </ul>
+  </main>
+  <footer>
+    <span>authority: shit.pub</span>
+    <span>license: SHITP-NL-1.0</span>
+    <span>key: 1024-bit</span>
+  </footer>
+</body>
+</html>

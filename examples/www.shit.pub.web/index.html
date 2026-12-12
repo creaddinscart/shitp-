@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shitp:// - shit.pub</title>
+<meta name="description" content="shitp:// is an encrypted transport for .web domains in which the hostname itself is ciphertext. Official site, made by SHITP STUDIO.">
+<link rel="canonical" href="shitp://www.shit.pub">
+<style>
+  :root {
+    --page: #000000;
+    --paper: #0a0a0a;
+    --ink: #f2f2f2;
+    --ink-soft: #cfcfcf;
+    --muted: #9b9b9b;
+    --rule: #3a3a3a;
+    --rule-soft: #242424;
+    --link: #ffffff;
+    --box: #141414;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, "Noto Sans", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  a { color: var(--link); text-decoration: underline; text-decoration-color: #55575a; text-underline-offset: 2px; }
+  a:hover { text-decoration-color: var(--ink); }
+
+  .top { background: #0a0a0a; color: #c8c8c8; font-size: 12.5px; }
+  .top .in {
+    max-width: 1180px; margin: 0 auto; padding: 7px 20px;
+    display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline;
+  }
+  .top .brand {
+    font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: #fff; text-decoration: none;
+  }
+  .top .crumbs { color: #8d8d8d; }
+  .top .crumbs a { color: #c8c8c8; text-decoration: none; }
+  .top .crumbs a:hover { color: #fff; text-decoration: underline; }
+  .top .links { margin-left: auto; display: flex; gap: 14px; flex-wrap: wrap; }
+  .top .links a { color: #c8c8c8; text-decoration: none; }
+  .top .links a:hover { color: #fff; text-decoration: underline; }
+
+  .shell { max-width: 1180px; margin: 0 auto; display: flex; align-items: flex-start; }
+  .side {
+    flex: 0 0 226px; width: 226px; align-self: flex-start;
+    position: sticky; top: 0; max-height: 100vh; overflow-y: auto;
+    padding: 22px 16px 40px 20px; font-size: 13.5px;
+  }
+  .side .wiki-title {
+    display: block; font-size: 15px; font-weight: 700; color: var(--ink);
+    text-decoration: none; line-height: 1.35; padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .side .wiki-title span { display: block; font-weight: 400; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .side .grp { margin: 16px 0 4px; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .side ul { list-style: none; margin: 0; padding: 0; }
+  .side a.nav {
+    display: block; padding: 2px 6px; color: var(--link); text-decoration: none;
+    border-left: 2px solid transparent; line-height: 1.5;
+  }
+  .side a.nav:hover { background: #1b1b1b; border-left-color: var(--rule); text-decoration: underline; }
+
+  .content {
+    flex: 1 1 auto; min-width: 0; background: var(--paper);
+    border-left: 1px solid var(--rule-soft);
+    padding: 24px 34px 48px;
+  }
+  h1 {
+    font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
+    font-size: 30px; font-weight: 400; line-height: 1.25;
+    margin: 0 0 4px; padding-bottom: 5px; border-bottom: 1px solid var(--rule);
+  }
+  h2 {
+    font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
+    font-size: 22px; font-weight: 400; line-height: 1.3;
+    margin: 30px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--rule-soft);
+  }
+  h3 { font-size: 14px; font-weight: 700; margin: 18px 0 4px; }
+  p { margin: 10px 0; max-width: 52em; }
+  ul.plain { margin: 8px 0; padding-left: 20px; max-width: 52em; }
+  ul.plain li { margin: 3px 0; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: #161616; padding: 1px 4px; color: var(--ink-soft); }
+  pre {
+    margin: 10px 0; padding: 12px 14px; background: var(--box);
+    border: 1px solid var(--rule-soft); overflow: auto;
+    font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.6; color: var(--ink-soft);
+  }
+  pre .c { color: #6f6f6f; }
+  .lead { color: var(--ink-soft); font-size: 15.5px; max-width: 46em; }
+  .muted { color: var(--muted); }
+  .rule { border: 0; border-top: 1px solid var(--rule-soft); margin: 26px 0; }
+
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 13.5px; }
+  th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+  th { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+
+  .box {
+    background: var(--box); border: 1px solid var(--rule-soft);
+    padding: 12px 14px; margin: 14px 0; font-size: 13.5px; color: var(--ink-soft);
+  }
+  .box b { color: var(--ink); }
+  .foot {
+    margin-top: 34px; padding-top: 10px; border-top: 1px solid var(--rule);
+    font-size: 12px; color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    .shell { display: block; }
+    .side { position: static; width: auto; flex: none; border-bottom: 1px solid var(--rule-soft); }
+    .content { border-left: 0; padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="in">
+    <a class="brand" href="/">SHITP STUDIO</a>
+    <span class="crumbs">shitp://<b>www.shit.pub</b> / official</span>
+    <span class="links">
+      <a href="https://www.shit.pub/studio/">studio</a>
+      <a href="#install">install</a>
+      <a href="#commands">commands</a>
+      <a href="#license">license</a>
+    </span>
+  </div>
+</div>
+
+<div class="shell">
+  <div class="side">
+    <a class="wiki-title" href="/">shitp://<span>protocol 1.0 manual</span></a>
+
+    <div class="grp">Contents</div>
+    <ul>
+      <li><a class="nav" href="#what">1 What shitp:// is</a></li>
+      <li><a class="nav" href="#wire">2 What an observer sees</a></li>
+      <li><a class="nav" href="#domains">3 Domains are keys</a></li>
+      <li><a class="nav" href="#install">4 Install and open</a></li>
+      <li><a class="nav" href="#commands">5 Command reference</a></li>
+      <li><a class="nav" href="#deploy">6 Publish a site</a></li>
+      <li><a class="nav" href="#local">7 Local mode</a></li>
+      <li><a class="nav" href="#license">8 License</a></li>
+    </ul>
+
+    <div class="grp">Documents</div>
+    <ul>
+      <li><a class="nav" href="#deploy">Deployment manual</a></li>
+      <li><a class="nav" href="#local">nginx integration</a></li>
+      <li><a class="nav" href="#wire">Protocol specification</a></li>
+    </ul>
+
+    <div class="grp">Namespace</div>
+    <ul>
+      <li><a class="nav" href="#domains">.web (only suffix)</a></li>
+      <li><a class="nav" href="#local">localhost (reserved)</a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+
+    <h1>shitp://</h1>
+    <p class="muted" style="margin:0 0 14px;font-size:12.5px">Made by SHITP STUDIO &middot; authority shit.pub &middot; protocol 1.0</p>
+    <p class="lead">
+      shitp:// is an encrypted transport for a namespace that has no registrars, no certificate
+      authorities and no hosting providers. A page is served by the machine that owns it, and the
+      domain name travels inside the ciphertext, so the network between the two ends learns nothing
+      except that a connection exists.
+    </p>
+
+    <h2 id="what">1 What shitp:// is</h2>
+    <p>
+      http sends the hostname in the clear. https encrypts the body but still leaks the hostname
+      through DNS and the TLS handshake. shitp:// encrypts the whole exchange from the first byte after
+      TCP, including the name of the site being visited.
+    </p>
+    <ul class="plain">
+      <li>The scheme is <code>shitp://</code>. There is no plaintext mode and no downgrade path.</li>
+      <li>A domain is a 1024-bit key. Whoever holds the key is the host. No registry can revoke or reassign it.</li>
+      <li>Every <code>.web</code> domain is served by its own machine, so there is no operator in the middle.</li>
+      <li>The client application doubles as a renderer, because ordinary browsers implement http and https only.</li>
+    </ul>
+    <p class="muted">
+      SHITP STUDIO made the protocol, the reference client and this namespace. It does not operate
+      the domains inside it.
+    </p>
+
+    <h2 id="wire">2 What an observer sees</h2>
+    <p>
+      Four handshake messages, then a record layer. The route block in HS3 carries the hostname and
+      is already sealed, so a router or an ISP can only record the pair of addresses and the number
+      of bytes.
+    </p>
+<pre><span class="c">HS1  client -&gt; edge    40 B    hello, ephemeral X25519 public key</span>
+<span class="c">HS2  edge -&gt; client  135 B    accept, ephemeral + static key + Ed25519 proof</span>
+<span class="c">HS3  client -&gt; edge           route block { host: "name.web" }   sealed</span>
+<span class="c">HS4  edge -&gt; client           decision ok / unknown-domain       sealed</span>
+
+after that: ChaCha20-Poly1305, counter nonce, one request per connection</pre>
+    <p>
+      Identity is not certified by a third party. The first connection pins the server fingerprint
+      in a local store and every later connection is checked against it, which is trust on first use.
+      A changed fingerprint raises an error and is never accepted silently.
+    </p>
+
+    <h2 id="domains">3 Domains are keys</h2>
+    <p>
+      Registration is a local operation. The client generates a 1024-bit seed, writes it to its own
+      keystore and derives the transport and signing keys from it. Nothing is submitted anywhere,
+      because there is no authority to submit to.
+    </p>
+<pre>SHITP1-xxxxxxxx-xxxxxxxx-xxxxxxxx-...     128 bytes, 1024 bits
+   |
+   +- HKDF -&gt; X25519 transport key
+   +- HKDF -&gt; Ed25519 identity key  -&gt; shp1-XXXXXXXX...</pre>
+    <p>
+      Because nobody allocates names, availability is decided by answering, not by asking a
+      database: the client connects to the known edges and asks whether anyone serves that name.
+      If an edge accepts it, the name is in use.
+    </p>
+    <div class="box">
+      <b>Registration does not reserve a name globally.</b> It proves possession, and possession is
+      the only claim shitp:// recognises. Keep a copy of the key: without it the domain cannot be
+      recovered, moved to another machine or signed again.
+    </div>
+
+    <h2 id="install">4 Install and open</h2>
+    <p>The reference client is a single dependency-free Node program.</p>
+<pre>git clone &lt;repository&gt; shitp-studio
+cd shitp-studio
+node bin/shitp.js doctor</pre>
+    <p>Then register a name and serve a directory from this machine:</p>
+<pre>node bin/shitp.js register demo.web --root ./my-site
+node bin/shitp.js serve demo.web --port 4437
+node bin/shitp.js open shitp://demo.web</pre>
+    <p>
+      The last command starts the viewer on <code>127.0.0.1</code>, prints a token-locked link and
+      opens it. The viewer is the browser for this namespace; the address bar of Safari or Chrome
+      cannot reach a <code>shitp://</code> URL.
+    </p>
+
+    <h2 id="commands">5 Command reference</h2>
+    <table>
+      <thead><tr><th>Command</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td><code>check name.web</code></td><td>Ask the known edges whether a name is already served. Prints the taken or free answer.</td></tr>
+        <tr><td><code>register name.web --root DIR</code></td><td>Generate a 1024-bit key, store the domain, print the encoded key once.</td></tr>
+        <tr><td><code>bind name.web</code></td><td>Paste a key on a server to make that machine the host of the domain.</td></tr>
+        <tr><td><code>serve name.web --port N</code></td><td>Run the edge for one domain on one port.</td></tr>
+        <tr><td><code>open shitp://name.web</code></td><td>Start the loopback viewer and open the page in it.</td></tr>
+        <tr><td><code>fetch shitp://name.web/</code></td><td>Decrypt a page to stdout, for scripting and for testing.</td></tr>
+        <tr><td><code>key name.web</code></td><td>Print the stored key and the identity fingerprint.</td></tr>
+        <tr><td><code>peers</code></td><td>List the edges the client probes for availability.</td></tr>
+        <tr><td><code>doctor</code></td><td>Check node version, keystore permissions and reachable edges.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="deploy">6 Publish a site</h2>
+    <p class="muted">
+      The full procedure, including a systemd unit, two firewalls, reseller topologies and a
+      troubleshooting table, is in the deployment manual shipped with the client.
+    </p>
+    <ol>
+      <li>Register the domain on a machine you control and copy the key twice. Do not leave the only copy on the server.</li>
+      <li>On the server, run <code>bind</code> and paste the key. The identity is derived locally and never transmitted.</li>
+      <li>Point the edge at the document root and start it on a port that is open inbound.</li>
+      <li>Verify from a different network: <code>fetch shitp://name.web@address:port/</code>.</li>
+    </ol>
+    <p>
+      nginx can sit in front of an edge, but only at layer 4. Because the hostname is ciphertext,
+      there is no server name to route on, so stream forwarding is the only correct integration.
+      One domain, one port.
+    </p>
+
+    <h2 id="local">7 Local mode</h2>
+    <p>
+      <code>shitp://localhost:PORT</code> renders a directory on this machine without publishing it.
+      The local edge binds to the loopback address only, drops any connection that did not arrive on
+      loopback and requires the client to mark the session as local in HS1, so other machines on the
+      same network cannot reach it even if the port is open.
+    </p>
+    <p>
+      <code>localhost</code>, <code>127.0.0.1</code> and the reserved labels belong to this local
+      namespace. They cannot be registered as <code>.web</code> domains at any point.
+    </p>
+
+    <h2 id="license">8 License</h2>
+    <p>
+      SHITP-NL-1.0. Reading a <code>shitp://</code> page, registering a <code>.web</code> name,
+      running an edge and modifying the client are all free, for any purpose. The conditions are
+      only about attribution: do not present a derivative as the official implementation, and do not
+      trade in domains for which the buyer receives no key.
+    </p>
+    <p class="muted">The full text ships with the client as LICENSE.</p>
+
+    <div class="foot">
+      SHITP STUDIO &middot; protocol 1.0 &middot; <span class="muted">this document is served over shitp:// and has no https equivalent</span>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

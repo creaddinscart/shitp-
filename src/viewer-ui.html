@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewer — SHITP STUDIO</title>
+<style>
+  :root {
+    --page: #000000;
+    --paper: #0a0a0a;
+    --ink: #f2f2f2;
+    --ink-soft: #cfcfcf;
+    --muted: #9b9b9b;
+    --rule: #3a3a3a;
+    --rule-soft: #242424;
+    --link: #ffffff;
+    --box: #141414;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, "Noto Sans", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+  a { color: var(--link); text-decoration: underline; text-decoration-color: #55575a; text-underline-offset: 2px; }
+  a:hover { text-decoration-color: var(--ink); }
+
+  .top { background: #0a0a0a; color: #c8c8c8; font-size: 12.5px; flex: 0 0 auto; }
+  .top .in {
+    max-width: 1440px; margin: 0 auto; padding: 7px 20px;
+    display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline;
+  }
+  .top .brand {
+    font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: #fff; text-decoration: none;
+  }
+  .top .crumbs { color: #8d8d8d; }
+  .top .crumbs a { color: #c8c8c8; text-decoration: none; }
+  .top .crumbs a:hover { color: #fff; text-decoration: underline; }
+  .top .links { margin-left: auto; display: flex; gap: 14px; }
+  .top .links a { color: #c8c8c8; text-decoration: none; }
+  .top .links a:hover { color: #fff; text-decoration: underline; }
+
+  .bar {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 10px;
+    padding: 10px 20px; border-bottom: 1px solid var(--rule-soft); background: var(--page);
+  }
+  .bar .scheme {
+    font-size: 12.5px; letter-spacing: .06em; color: var(--muted);
+    padding: 6px 9px; border: 1px solid var(--rule-soft); background: var(--box);
+  }
+  #url {
+    flex: 1; min-width: 0; background: #050505; border: 1px solid var(--rule);
+    color: var(--ink); padding: 7px 10px; font: inherit; font-size: 14px; outline: none;
+  }
+  #url:focus { border-color: #6a6a6a; }
+  button {
+    font: inherit; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase;
+    background: var(--box); color: var(--ink); border: 1px solid var(--rule);
+    padding: 7px 13px; cursor: pointer;
+  }
+  button:hover { background: #1b1b1b; }
+  button.quiet { background: transparent; color: var(--muted); border-color: var(--rule-soft); }
+  button.quiet:hover { color: var(--ink); border-color: var(--rule); }
+
+  .shell { flex: 1 1 auto; display: flex; align-items: stretch; min-height: 0; max-width: none; }
+
+  .side {
+    flex: 0 0 226px; width: 226px; overflow-y: auto;
+    padding: 18px 14px 40px 20px; font-size: 13.5px;
+    border-right: 1px solid var(--rule-soft);
+  }
+  .wiki-title {
+    display: block; font-size: 15px; font-weight: 700; color: var(--ink);
+    text-decoration: none; line-height: 1.35; padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .wiki-title span { display: block; font-weight: 400; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .grp { margin: 16px 0 4px; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .side ul { list-style: none; margin: 0; padding: 0; }
+  .side a.nav {
+    display: block; padding: 2px 6px; color: var(--link); text-decoration: none;
+    border-left: 2px solid transparent; line-height: 1.5; cursor: pointer;
+  }
+  .side a.nav:hover { background: #1b1b1b; border-left-color: var(--rule); text-decoration: underline; }
+  .side .meta { font-size: 12.5px; color: var(--muted); margin-top: 14px; word-break: break-all; }
+
+  .main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; background: var(--paper); }
+  .docbar {
+    flex: 0 0 auto; display: flex; align-items: baseline; gap: 14px;
+    padding: 7px 20px; border-bottom: 1px solid var(--rule-soft);
+    font-size: 12.5px; color: var(--muted);
+  }
+  .docbar .name { color: var(--ink); font-weight: 700; }
+  .docbar .right { margin-left: auto; }
+  .stage { flex: 1 1 auto; position: relative; min-height: 0; background: #080808; }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #080808; display: none; }
+  .empty {
+    position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px;
+    align-items: flex-start; justify-content: center; padding: 40px 8%;
+  }
+  .empty h1 {
+    margin: 0; font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
+    font-size: 28px; font-weight: 400; line-height: 1.3; color: var(--ink);
+    border-bottom: 1px solid var(--rule); padding-bottom: 4px; width: 100%;
+  }
+  .empty p { margin: 0; max-width: 50em; color: var(--ink-soft); }
+  .empty pre {
+    margin: 6px 0 0; padding: 12px 14px; background: var(--box); border: 1px solid var(--rule-soft);
+    font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: var(--ink-soft); overflow: auto;
+  }
+
+  .rail {
+    flex: 0 0 286px; width: 286px; overflow-y: auto;
+    padding: 18px 18px 40px; border-left: 1px solid var(--rule-soft); font-size: 13px;
+  }
+  .rail h2 {
+    margin: 0 0 8px; font-family: "Linux Libertine", Georgia, serif;
+    font-size: 20px; font-weight: 400; border-bottom: 1px solid var(--rule);
+    padding-bottom: 3px;
+  }
+  .rail h3 {
+    margin: 18px 0 6px; font-size: 11px; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--muted); font-weight: 400;
+  }
+  .kv { display: grid; grid-template-columns: 92px 1fr; gap: 3px 10px; font-size: 12.5px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; word-break: break-all; color: var(--ink-soft); }
+  .note {
+    margin-top: 12px; padding: 9px 11px; background: var(--box);
+    border: 1px solid var(--rule-soft); font-size: 12.5px; color: var(--ink-soft);
+  }
+  .wire {
+    margin-top: 6px; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px;
+    line-height: 1.55; color: var(--muted); white-space: pre-wrap;
+  }
+  .probe { display: flex; gap: 6px; margin-top: 6px; }
+  .probe input {
+    flex: 1; min-width: 0; background: #050505; border: 1px solid var(--rule-soft);
+    color: var(--ink); padding: 6px 8px; font: inherit; font-size: 12.5px; outline: none;
+  }
+  #probeOut { margin-top: 8px; font-size: 12.5px; color: var(--ink-soft); min-height: 18px; }
+
+  .status {
+    flex: 0 0 auto; display: flex; gap: 16px; align-items: center;
+    padding: 5px 20px; border-top: 1px solid var(--rule-soft);
+    background: #0a0a0a; color: var(--muted); font-size: 12px;
+  }
+  .status .right { margin-left: auto; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #242424; }
+  ::-webkit-scrollbar-track { background: transparent; }
+</style>
+</head>
+<body>
+
+  <div class="top">
+    <div class="in">
+      <a class="brand" href="https://www.shit.pub/studio/" target="_blank">SHITP STUDIO</a>
+      <span class="crumbs">
+        <a href="https://www.shit.pub/" target="_blank">shit.pub</a> /
+        <a href="https://www.shit.pub/studio/" target="_blank">studio</a> / viewer
+      </span>
+      <span class="links">
+        <span id="topMeta">protocol 1.0</span>
+        <a href="https://www.shit.pub/studio/" target="_blank">manual</a>
+      </span>
+    </div>
+  </div>
+
+  <div class="bar">
+    <span class="scheme">shitp://</span>
+    <input id="url" spellcheck="false" value="localhost:4437" placeholder="domain.web or localhost:port">
+    <button id="go">Open</button>
+    <button class="quiet" id="home">Authority</button>
+    <button class="quiet" id="reload">Reload</button>
+  </div>
+
+  <div class="shell">
+    <div class="side">
+      <a class="wiki-title" href="#" onclick="return false;">Viewer<span>SHITP STUDIO 1.0</span></a>
+
+      <div class="grp">Local domains</div>
+      <ul id="domains"><li><a class="nav">loading registry&hellip;</a></li></ul>
+
+      <div class="grp">Peers</div>
+      <ul id="peers"><li><a class="nav">loading&hellip;</a></li></ul>
+
+      <div class="grp">Availability probe</div>
+      <div class="probe">
+        <input id="probeName" placeholder="name.web" spellcheck="false">
+        <button class="quiet" id="probeBtn">Check</button>
+      </div>
+      <div id="probeOut"></div>
+
+      <div class="meta" id="homeMeta"></div>
+    </div>
+
+    <div class="main">
+      <div class="docbar">
+        <span class="name" id="docName">no document</span>
+        <span id="docType"></span>
+        <span class="right" id="docStatus"></span>
+      </div>
+      <div class="stage">
+        <iframe id="frame" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" title="shitp document"></iframe>
+        <div class="empty" id="empty">
+          <h1>No document loaded</h1>
+          <p>
+            This window is the SHITP Studio viewer. Ordinary browsers reject <b>shitp://</b>
+            because they implement http and https only, so an encrypted page is rendered here
+            instead of in the address bar.
+          </p>
+          <p>Type a domain above, pick one from the sidebar, or start the viewer from a terminal:</p>
+<pre>shitp open shitp://localhost:4437</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail">
+      <h2>Session</h2>
+      <dl class="kv">
+        <dt>protocol</dt><dd>SHITP/1.0</dd>
+        <dt>handshake</dt><dd>X25519 + Ed25519 proof</dd>
+        <dt>record</dt><dd>ChaCha20-Poly1305</dd>
+        <dt>domain key</dt><dd>1024-bit</dd>
+        <dt>hostname</dt><dd>sealed in HS3</dd>
+      </dl>
+
+      <div class="note">
+        Every byte after the TCP handshake is ciphertext. A router or an ISP observes one fact:
+        this IP opened a connection to that IP.
+      </div>
+
+      <h3>Wire view</h3>
+      <div class="wire" id="wire">idle</div>
+
+      <h3>Trust store</h3>
+      <dl class="kv" id="trust" style="grid-template-columns:1fr;">
+        <dt>empty</dt><dd>trust on first use</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="status">
+    <span id="status">viewer ready</span>
+    <span class="right">127.0.0.1 only &middot; token locked</span>
+    <span id="clock"></span>
+  </div>
+
+<script>
+const TOKEN = "__SHITP_TOKEN__";
+const HOME_DIR = "__SHITP_HOME__";
+const TAKEN = "Sorry, this domain appears to be already registered.";
+const FREE = "Yes - register it before somebody else does.";
+
+const frame = document.getElementById('frame');
+const urlInput = document.getElementById('url');
+const empty = document.getElementById('empty');
+const wire = document.getElementById('wire');
+const statusEl = document.getElementById('status');
+
+function openTarget(raw) {
+  let value = String(raw || '').trim().replace(/^shitp:\/\//i, '');
+  if (!value) return;
+  urlInput.value = value;
+  const slash = value.indexOf('/');
+  const domain = slash === -1 ? value : value.slice(0, slash);
+  const path = slash === -1 ? '/' : value.slice(slash);
+  empty.style.display = 'none';
+  frame.style.display = 'block';
+  frame.src = '/@/' + domain + path;
+  document.getElementById('docName').textContent = domain;
+  document.getElementById('docType').textContent = 'decrypting';
+  document.getElementById('docStatus').textContent = '';
+  statusEl.textContent = 'resolving ' + domain;
+  wire.textContent = [
+    '> tcp connect',
+    '> HS1 hello      ephemeral X25519, 32B',
+    '< HS2 accept     ephemeral + static + Ed25519 proof',
+    '> HS3 route      host: ' + domain + '  [sealed]',
+    '< HS4 decision   [sealed]',
+    '',
+    'observer sees: tcp to ' + domain + ' - opaque bytes'
+  ].join('\n');
+}
+
+document.getElementById('go').addEventListener('click', () => openTarget(urlInput.value));
+urlInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') openTarget(urlInput.value); });
+document.getElementById('home').addEventListener('click', () => openTarget('www.shit.pub'));
+document.getElementById('reload').addEventListener('click', () => openTarget(urlInput.value));
+
+frame.addEventListener('load', () => {
+  try {
+    const loc = frame.contentWindow.location.href;
+    if (loc.includes('/@/')) {
+      statusEl.textContent = 'document decrypted and rendered';
+      document.getElementById('docType').textContent = 'html';
+      document.getElementById('docStatus').textContent = 'rendered';
+    }
+  } catch (err) { /* cross-origin */ }
+});
+
+async function loadStatus() {
+  try {
+    const res = await fetch('/api/status');
+    const data = await res.json();
+
+    const domains = document.getElementById('domains');
+    domains.innerHTML = '';
+    if (!data.domains.length) {
+      const li = document.createElement('li');
+      li.innerHTML = '<a class="nav" style="color:#9b9b9b;cursor:default">none yet</a>';
+      domains.appendChild(li);
+    } else {
+      for (const d of data.domains) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.className = 'nav';
+        a.textContent = d.name;
+        a.addEventListener('click', () => openTarget(d.name));
+        li.appendChild(a);
+        domains.appendChild(li);
+      }
+    }
+
+    const peers = document.getElementById('peers');
+    peers.innerHTML = '';
+    for (const p of data.peers) {
+      const li = document.createElement('li');
+      li.innerHTML = '<a class="nav" style="cursor:default">' + p + '</a>';
+      peers.appendChild(li);
+    }
+
+    const trust = document.getElementById('trust');
+    const pinned = data.domains.filter((d) => d.fingerprint);
+    trust.innerHTML = pinned.length
+      ? pinned.map((d) => '<dt>' + d.name + '</dt><dd>' + d.fingerprint + '</dd>').join('')
+      : '<dt>empty</dt><dd>trust on first use</dd>';
+
+    document.getElementById('topMeta').textContent =
+      data.domains.length + ' domains \u00b7 ' + data.peers.length + ' peers';
+    document.getElementById('homeMeta').textContent = 'keystore ' + data.home;
+  } catch (err) {
+    statusEl.textContent = 'viewer api unreachable';
+  }
+}
+
+document.getElementById('probeBtn').addEventListener('click', async () => {
+  const name = document.getElementById('probeName').value.trim();
+  const out = document.getElementById('probeOut');
+  if (!name) return;
+  out.textContent = 'probing edges\u2026';
+  try {
+    const res = await fetch('/api/probe?name=' + encodeURIComponent(name));
+    const data = await res.json();
+    if (data.error) { out.textContent = data.error; return; }
+    out.innerHTML = '<b>' + (data.state === 'free' ? FREE : TAKEN) + '</b><br><span style="color:#9b9b9b">' +
+      (data.detail || '') + '</span>';
+  } catch (err) {
+    out.textContent = 'probe failed';
+  }
+});
+
+document.getElementById('clock').textContent = new Date().toISOString().replace('T', ' ').slice(0, 19) + 'Z';
+loadStatus();
+setInterval(loadStatus, 15000);
+const startParam = new URLSearchParams(location.search).get('url');
+if (startParam) openTarget(startParam);
+</script>
+</body>
+</html>
